@@ -1,99 +1,96 @@
 {# HTMX partial — rendered inside #detail-panel inside the slide-over #}
 
 {% set health_color = {
-  "GREEN": {"badge": "bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30",
-            "dot": "bg-emerald-500", "glow": "shadow-[0_0_8px_3px_rgba(16,185,129,0.4)]",
-            "bar": "bg-emerald-500"},
-  "YELLOW": {"badge": "bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/30",
-             "dot": "bg-amber-500", "glow": "shadow-[0_0_8px_3px_rgba(245,158,11,0.4)]",
-             "bar": "bg-amber-500"},
-  "RED": {"badge": "bg-rose-500/15 text-rose-400 ring-1 ring-rose-500/30",
-          "dot": "bg-rose-500 animate-pulse", "glow": "shadow-[0_0_8px_3px_rgba(244,63,94,0.4)]",
-          "bar": "bg-rose-500"},
-}.get(health.overall_health, {"badge": "bg-slate-700 text-slate-400", "dot": "bg-slate-500",
-                               "glow": "", "bar": "bg-slate-600"}) %}
+  "GREEN": {"badge": "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-300 dark:ring-emerald-500/30",
+            "dot": "bg-emerald-500", "glow": "shadow-[0_0_8px_3px_rgba(16,185,129,0.4)]"},
+  "YELLOW": {"badge": "bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 ring-1 ring-amber-300 dark:ring-amber-500/30",
+             "dot": "bg-amber-500", "glow": "shadow-[0_0_8px_3px_rgba(245,158,11,0.4)]"},
+  "RED": {"badge": "bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 ring-1 ring-rose-300 dark:ring-rose-500/30",
+          "dot": "bg-rose-500 animate-pulse", "glow": "shadow-[0_0_8px_3px_rgba(244,63,94,0.4)]"},
+}.get(health.overall_health, {"badge": "bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400",
+                               "dot": "bg-slate-400 dark:bg-slate-500", "glow": ""}) %}
 
 {# --- Circuit Identity --- #}
 <div class="mb-5">
   <div class="flex items-center gap-3 mb-1">
     <div class="w-3 h-3 rounded-full {{ health_color.dot }} {{ health_color.glow }}"></div>
-    <h2 class="text-slate-100 font-semibold text-base">{{ circuit.id }}</h2>
+    <h2 class="text-slate-900 dark:text-slate-100 font-semibold text-base">{{ circuit.id }}</h2>
     <span class="text-xs px-2 py-0.5 rounded-full {{ health_color.badge }} font-medium">
       {{ health.overall_health }}
     </span>
   </div>
-  <div class="text-xs text-slate-500 ml-6">Provider circuit: {{ circuit.circuit_id }}</div>
+  <div class="text-xs text-slate-400 dark:text-slate-500 ml-6">Provider circuit: {{ circuit.circuit_id }}</div>
 </div>
 
 {# --- Metadata Grid --- #}
 <div class="grid grid-cols-2 gap-3 mb-5">
-  <div class="bg-slate-800/60 rounded-lg px-4 py-3">
-    <div class="text-xs text-slate-500 mb-1">Provider</div>
-    <div class="text-sm text-slate-200 font-medium">{{ circuit.provider }}</div>
+  <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-transparent rounded-lg px-4 py-3">
+    <div class="text-xs text-slate-400 dark:text-slate-500 mb-1">Provider</div>
+    <div class="text-sm text-slate-800 dark:text-slate-200 font-medium">{{ circuit.provider }}</div>
   </div>
-  <div class="bg-slate-800/60 rounded-lg px-4 py-3">
-    <div class="text-xs text-slate-500 mb-1">Capacity</div>
-    <div class="text-sm text-slate-200 font-medium">{{ circuit.capacity_gbps }}G</div>
+  <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-transparent rounded-lg px-4 py-3">
+    <div class="text-xs text-slate-400 dark:text-slate-500 mb-1">Capacity</div>
+    <div class="text-sm text-slate-800 dark:text-slate-200 font-medium">{{ circuit.capacity_gbps }}G</div>
   </div>
-  <div class="bg-slate-800/60 rounded-lg px-4 py-3">
-    <div class="text-xs text-slate-500 mb-1">A-Side</div>
-    <div class="text-sm text-slate-200">{{ circuit.a_side_device }}</div>
-    <div class="text-xs text-slate-500">{{ circuit.a_side_interface }}</div>
+  <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-transparent rounded-lg px-4 py-3">
+    <div class="text-xs text-slate-400 dark:text-slate-500 mb-1">A-Side</div>
+    <div class="text-sm text-slate-800 dark:text-slate-200">{{ circuit.a_side_device }}</div>
+    <div class="text-xs text-slate-400 dark:text-slate-500">{{ circuit.a_side_interface }}</div>
   </div>
-  <div class="bg-slate-800/60 rounded-lg px-4 py-3">
-    <div class="text-xs text-slate-500 mb-1">Z-Side</div>
-    <div class="text-sm text-slate-200">{{ circuit.z_side_device }}</div>
-    <div class="text-xs text-slate-500">{{ circuit.z_side_interface }}</div>
+  <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-transparent rounded-lg px-4 py-3">
+    <div class="text-xs text-slate-400 dark:text-slate-500 mb-1">Z-Side</div>
+    <div class="text-sm text-slate-800 dark:text-slate-200">{{ circuit.z_side_device }}</div>
+    <div class="text-xs text-slate-400 dark:text-slate-500">{{ circuit.z_side_interface }}</div>
   </div>
 </div>
 
 {# Admin State #}
 <div class="mb-5 flex items-center gap-2">
-  <span class="text-xs text-slate-500">Admin State:</span>
+  <span class="text-xs text-slate-400 dark:text-slate-500">Admin State:</span>
   {% if circuit.admin_state == "PRODUCTION" %}
-    <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">PRODUCTION</span>
+    <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-300 dark:ring-emerald-500/20">PRODUCTION</span>
   {% elif circuit.admin_state == "MAINTENANCE" %}
-    <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 ring-1 ring-amber-500/20">MAINTENANCE</span>
+    <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 ring-1 ring-amber-300 dark:ring-amber-500/20">MAINTENANCE</span>
   {% elif circuit.admin_state == "DRAINED" %}
-    <span class="text-xs px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-400 ring-1 ring-orange-500/20">DRAINED</span>
+    <span class="text-xs px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400 ring-1 ring-orange-300 dark:ring-orange-500/20">DRAINED</span>
   {% elif circuit.admin_state == "DISCONNECTED" %}
-    <span class="text-xs px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 ring-1 ring-rose-500/20">DISCONNECTED</span>
+    <span class="text-xs px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 ring-1 ring-rose-300 dark:ring-rose-500/20">DISCONNECTED</span>
   {% endif %}
 </div>
 
 {# --- Health Components --- #}
 <div class="mb-5">
-  <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Component Health</div>
+  <div class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Component Health</div>
   <div class="space-y-2">
 
     {% for label, component in [("Link State", health.link_state), ("LACP State", health.lacp_state), ("Routing State", health.routing_state)] %}
     {% if component.status == "UP" %}
       {% set comp_dot = "bg-emerald-500" %}
-      {% set comp_text = "text-emerald-400" %}
-      {% set comp_bg = "bg-slate-800/60 border-slate-700/50" %}
+      {% set comp_text = "text-emerald-600 dark:text-emerald-400" %}
+      {% set comp_bg = "bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/50" %}
     {% elif component.status == "DOWN" %}
       {% set comp_dot = "bg-rose-500 animate-pulse" %}
-      {% set comp_text = "text-rose-400" %}
-      {% set comp_bg = "bg-rose-950/20 border-rose-800/40" %}
+      {% set comp_text = "text-rose-600 dark:text-rose-400" %}
+      {% set comp_bg = "bg-rose-50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-800/40" %}
     {% elif component.status == "DEGRADED" %}
       {% set comp_dot = "bg-amber-500" %}
-      {% set comp_text = "text-amber-400" %}
-      {% set comp_bg = "bg-amber-950/20 border-amber-800/40" %}
+      {% set comp_text = "text-amber-600 dark:text-amber-400" %}
+      {% set comp_bg = "bg-amber-50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-800/40" %}
     {% else %}
-      {% set comp_dot = "bg-slate-500" %}
-      {% set comp_text = "text-slate-400" %}
-      {% set comp_bg = "bg-slate-800/40 border-slate-700/50" %}
+      {% set comp_dot = "bg-slate-400 dark:bg-slate-500" %}
+      {% set comp_text = "text-slate-500 dark:text-slate-400" %}
+      {% set comp_bg = "bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700/50" %}
     {% endif %}
 
     <div class="flex items-start gap-3 border {{ comp_bg }} rounded-lg px-4 py-3">
       <div class="w-2 h-2 rounded-full {{ comp_dot }} mt-1.5 shrink-0"></div>
       <div class="min-w-0">
         <div class="flex items-center gap-2">
-          <span class="text-sm text-slate-300">{{ label }}</span>
+          <span class="text-sm text-slate-700 dark:text-slate-300">{{ label }}</span>
           <span class="text-xs {{ comp_text }} font-medium">{{ component.status }}</span>
         </div>
         {% if component.details %}
-        <div class="text-xs text-slate-500 mt-0.5 truncate" title="{{ component.details }}">{{ component.details }}</div>
+        <div class="text-xs text-slate-400 dark:text-slate-500 mt-0.5 truncate" title="{{ component.details }}">{{ component.details }}</div>
         {% endif %}
       </div>
     </div>
@@ -105,19 +102,19 @@
 {# --- Capacity Utilization --- #}
 {% if health.capacity_utilization is not none %}
 <div class="mb-5">
-  <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Capacity Utilization</div>
-  <div class="bg-slate-800/60 border border-slate-700/50 rounded-lg px-4 py-3">
+  <div class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Capacity Utilization</div>
+  <div class="bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/50 rounded-lg px-4 py-3">
     <div class="flex items-center justify-between mb-2">
-      <span class="text-sm text-slate-300">{{ circuit.capacity_gbps }}G Circuit</span>
+      <span class="text-sm text-slate-700 dark:text-slate-300">{{ circuit.capacity_gbps }}G Circuit</span>
       <span class="text-sm font-medium
-        {% if health.capacity_utilization > 80 %}text-rose-400
-        {% elif health.capacity_utilization > 60 %}text-amber-400
-        {% else %}text-emerald-400{% endif %}">
+        {% if health.capacity_utilization > 80 %}text-rose-600 dark:text-rose-400
+        {% elif health.capacity_utilization > 60 %}text-amber-600 dark:text-amber-400
+        {% else %}text-emerald-600 dark:text-emerald-400{% endif %}">
         {{ health.capacity_utilization }}%
       </span>
     </div>
-    <div class="w-full bg-slate-700 rounded-full h-2">
-      <div class="h-2 rounded-full health-bar
+    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2">
+      <div class="h-2 rounded-full transition-all duration-700
         {% if health.capacity_utilization > 80 %}bg-rose-500
         {% elif health.capacity_utilization > 60 %}bg-amber-500
         {% else %}bg-emerald-500{% endif %}"
@@ -130,33 +127,38 @@
 
 {# --- Active Jira Tickets --- #}
 <div class="mb-5">
-  <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Active Tickets</div>
+  <div class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">Active Tickets</div>
   {% if health.active_tickets %}
   <div class="flex flex-wrap gap-2">
     {% for ticket in health.active_tickets %}
     <a href="#"
-       class="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg bg-sky-900/30 text-sky-400
-              border border-sky-800/50 hover:bg-sky-900/60 transition-colors">
+       class="flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg
+              bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400
+              border border-sky-200 dark:border-sky-800/50
+              hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-colors">
       <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
       </svg>
       {{ ticket }}
     </a>
     {% endfor %}
   </div>
   {% else %}
-  <div class="text-xs text-slate-600">No open tickets linked to this circuit</div>
+  <div class="text-xs text-slate-400 dark:text-slate-600">No open tickets linked to this circuit</div>
   {% endif %}
 </div>
 
 {# --- LOA Attachment --- #}
 {% if health.loa_url %}
 <div class="mb-5">
-  <div class="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">LOA Document</div>
+  <div class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2">LOA Document</div>
   <a href="{{ health.loa_url }}"
-     class="flex items-center gap-2 text-xs px-3 py-2 rounded-lg bg-slate-800 text-slate-300
-            border border-slate-700 hover:bg-slate-700 transition-colors w-full">
-    <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+     class="flex items-center gap-2 text-xs px-3 py-2 rounded-lg
+            bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300
+            border border-slate-200 dark:border-slate-700
+            hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors w-full">
+    <svg class="w-4 h-4 text-slate-400 dark:text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
             d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
     </svg>
@@ -166,8 +168,8 @@
 {% endif %}
 
 {# --- Turnup Reference --- #}
-<div class="border-t border-slate-800 pt-4 mt-4">
-  <div class="flex items-center justify-between text-xs text-slate-600">
+<div class="border-t border-slate-200 dark:border-slate-800 pt-4 mt-4">
+  <div class="flex items-center justify-between text-xs text-slate-400 dark:text-slate-600">
     <span>Turnup: {{ circuit.turnup_jira_key }}</span>
     <span>Added {{ circuit.created_at.strftime('%Y-%m-%d') if circuit.created_at else '—' }}</span>
   </div>
