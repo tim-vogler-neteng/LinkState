@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install *)",
+      "Bash(python *)",
+      "Bash(uvicorn app.main:app --port 8001)",
+      "Bash(curl -s http://localhost:8001/health)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s \"http://localhost:8001/api/v1/circuits?limit=3\")",
+      "Bash(curl -s http://localhost:8001/api/v1/circuits/CRCT-100G-PDX-SEA-01/health)",
+      "Bash(kill %1)",
+      "Bash(curl -s \"http://localhost:8001/api/v1/operations/incidents\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8001/)",
+      "Bash(pkill -f \"uvicorn app.main\")",
+      "Bash(uvicorn app.main:app --port 8002)",
+      "Bash(curl -s \"http://localhost:8002/api/v1/circuits?limit=2\")",
+      "Bash(curl -s -v http://localhost:8002/)",
+      "Bash(uvicorn app.main:app --port 8003)",
+      "Bash(curl -s \"http://localhost:8003/api/v1/circuits?limit=2\")",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:8003/)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:8003/operations)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" \"http://localhost:8003/circuits/CRCT-100G-SFO-LAX-01/detail\")",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}

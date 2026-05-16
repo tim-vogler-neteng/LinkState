@@ -1,0 +1,154 @@
+Project Directory Layout
+linkstate/
+│
+├── app/
+│   ├── __init__.py
+│   ├── main.py                 # FastAPI Application entrypoint
+│   │
+│   ├── config.py               # Environment variables (Jira creds, Grafana tokens)
+│   │
+│   ├── database.py             # Database connection (The "LSDB" storage initialization)
+│   ├── models.py               # SQLAlchemy/SQLModel definitions (Circuit, AdminState)
+│   │
+│   ├── schemas/                # Pydantic data validation shapes
+│   │   ├── circuit.py
+│   │   └── health.py
+│   │
+│   ├── api/                    # API Endpoints (The "LSA" generation layer)
+│   │   ├── v1/
+│   │   │   ├── circuits.py     # Endpoints for Pane 1 (Link View)
+│   │   │   └── operations.py   # Endpoints for Pane 2 (Maintenance/To-Do View)
+│   │
+│   ├── services/               # Third-party integrations
+│   │   ├── jira_client.py      # Ticket syncing & LOA attachment fetching
+│   │   └── grafana_client.py   # Telemetry proxy / Interface stats puller
+│   │
+│   └── templates/              # HTML/Tailwind frontend components (if server-side rendered)
+│
+├── requirements.txt
+└── README.md
+
+2. The Data Layer (The LSDB)
+Here is how your core data objects should look in app/models.py. We keep the DB normalized, tracking the core circuit metadata and letting API services fetch the dynamic real-time data.
+
+Python
+from pydantic import BaseModel
+from typing import Optional, List
+from datetime import datetime
+
+# --- DATABASE MODELS ---
+
+class CircuitDB(BaseModel):
+    """Core Circuit Identity Record stored in the local DB."""
+    id: str                     # e.g., "CRCT-100G-PDX-SEA-01"
+    provider: str               # e.g., "Lumen", "Arelion"
+    circuit_id: str             # Provider's circuit ID string
+    a_side_device: str          # Hostname/IP of A-side router
+    a_side_interface: str       # e.g., "et-0/0/1"
+    z_side_device: str          # Hostname/IP of Z-side router
+    z_side_interface: str       # e.g., "et-0/0/1"
+    capacity_gbps: int          # e.g., 100
+    turnup_jira_key: str        # e.g., "NETOPS-4321" (Used to pull the LOA attachment)
+    admin_state: str            # "PRODUCTION", "MAINTENANCE", "DRAINED", "DISCONNECTED"
+
+# --- API RESPONSE SCHEMAS (Holistic Health Shapes) ---
+
+class ComponentHealth(BaseModel):
+    status: str                 # "UP", "DOWN", "DEGRADED", "UNKNOWN"
+    details: Optional[str]      # e.g., "BGP Session Active (Est: 42d)", "LACP Bundle degraded"
+
+class HolisticHealth(BaseModel):
+    circuit_id: str
+    overall_health: str         # "GREEN", "YELLOW", "RED"
+    link_state: ComponentHealth
+    lacp_state: ComponentHealth
+    routing_state: ComponentHealth
+    capacity_utilization: float # Percentage pulled from Grafana/Prometheus
+    active_tickets: List[str]   # List of open Jira tickets linked to this entity
+3. UI Pane Mapping & API Endpoints
+Pane 1: Link View (The Global Inventory Grid)
+Frontend UX: A paginated, scannable data table. Rows are conditionally formatted based on overall_health (Green/Yellow/Red).
+
+Interaction: Clicking a row opens a detailed slide-over panel panel or modal.
+
+The Blueprint:
+
+GET /api/v1/circuits?page=1&limit=50: Returns the list of circuits with high-level color states.
+
+GET /api/v1/circuits/{id}/health: The drill-down execution endpoint. Triggered when a user clicks a row.
+
+Python
+# app/api/v1/circuits.py
+from fastapi import APIRouter, Depends
+from typing import List
+from app.schemas.circuit import HolisticHealth, CircuitDB
+
+router = APIRouter()
+
+@router.get("/", response_model=List[CircuitDB])
+async def get_all_circuits(page: int = 1, limit: int = 50):
+    """Fetches the paged list of circuits for the main grid."""
+    # TODO: Query database for circuits
+    pass
+
+@router.get("/{circuit_id}/health", response_model=HolisticHealth)
+async def get_circuit_holistic_health(circuit_id: str):
+    """
+    On-click details view. Collates live state data from:
+    1. Router polling (Link/LACP/Routing)
+    2. Grafana API (Capacity utilization metrics)
+    3. Jira API (Open tickets & LOA attachments via turnup ticket)
+    """
+    # 1. Fetch circuit metadata from local DB
+    # 2. Parallel async fetch to Jira and Grafana
+    # 3. Compile and return HolisticHealth payload
+    pass
+Pane 2: Maintenance / To-Do View (The Active Fires Desk)
+Frontend UX: A high-visibility dashboard focusing exclusively on exceptions. It filters out everything that is working correctly.
+
+Interaction: Hovering over a line item provides the raw failure string (e.g., LACP operational member down). Clicking the card drops you straight out into the linked production Jira outage ticket.
+
+The Blueprint:
+
+GET /api/v1/operations/incidents: Filters the system topology for anything flagged as RED or YELLOW, automatically mapping them against active Jira issue types (e.g., P1/P2 Incidents).
+
+Python
+# app/api/v1/operations.py
+from fastapi import APIRouter
+from typing import List
+from app.schemas.health import IncidentRecord # Minimal shape optimized for quick triage
+
+router = APIRouter()
+
+@router.get("/incidents", response_model=List[IncidentRecord])
+async def get_active_outages():
+    """
+    Scans the topology for down circuits.
+    Returns down status details and active tracking Jira tickets.
+    """
+    # TODO: Query live health cache/states where status == DOWN
+    pass
+    
+
+4. Post-POC Hooks (Designing for Phase 2)
+To ensure you don’t back yourself into an architectural corner when implementing your automated Phase 2 workflows, leave these structural placeholders ready in your models.py or service engines:
+
+State Machine Hook (admin_state):
+By tracking an explicit state enum (PRODUCTION, MAINTENANCE, DRAINED), you can safeguard execution workflows. For example, your future "Safe Bring-up" script can refuse to push routing configurations unless the database state transitions out of DRAINED.
+
+Jira Integration Client Proxy:
+Design your app/services/jira_client.py using standard class methods so that adding create_outage_ticket() later down the line just requires utilizing your existing session handlers and auth tokens.
+
+Python
+# Pre-architected service layout ready for Phase 2 mutations
+class JiraService:
+    def __init__(self, auth_token: str):
+        self.client = ... # Session init
+        
+    async def get_loa_attachment_url(self, turnup_ticket_key: str) -> str:
+        """POC Phase: Pulls attachment metadata."""
+        pass
+
+    async def create_outage_ticket(self, circuit_id: str, current_failure: str) -> str:
+        """Phase 2 Phase: Auto-triages and creates Jira issues programmatically."""
+        pass
