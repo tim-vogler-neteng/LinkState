@@ -22,7 +22,9 @@ linkstate/
 │   │   └── grafana_client.py# Interface utilization + link state via Prometheus
 │   └── templates/           # Jinja2 + Tailwind + HTMX
 └── scripts/
-    └── seed_db.py           # Sample topology loader
+    ├── import_circuits.py         # CSV import tool
+    ├── import_circuits.csv.example# CSV template / test data
+    └── seed_db.py                 # Programmatic sample data loader
 ```
 
 ## Quick Start
@@ -34,7 +36,11 @@ pip install -r requirements.txt
 # 2. Copy and edit environment config (optional — runs in demo mode without it)
 cp .env.example .env
 
-# 3. Seed the database with sample circuits
+# 3. Populate the database
+#    Option A — import from CSV (recommended)
+python scripts/import_circuits.py scripts/import_circuits.csv.example
+
+#    Option B — load the built-in sample data programmatically
 python scripts/seed_db.py
 
 # 4. Run the server
@@ -61,6 +67,25 @@ Open http://localhost:8000 in your browser.
 | `PATCH` | `/api/v1/circuits/{id}/admin-state` | State machine transition |
 | `GET` | `/api/v1/operations/incidents` | Active RED/YELLOW incidents |
 | `GET` | `/health` | App liveness + DB circuit count |
+
+## Importing Circuits
+
+Circuits are loaded into the LSDB via CSV. A template is provided at `scripts/import_circuits.csv.example`.
+
+```bash
+# Preview changes without writing anything
+python scripts/import_circuits.py your_circuits.csv --dry-run
+
+# Import, skipping any IDs already in the DB
+python scripts/import_circuits.py your_circuits.csv
+
+# Import and update existing records
+python scripts/import_circuits.py your_circuits.csv --overwrite
+```
+
+**Required columns:** `id`, `provider`, `circuit_id`, `a_side_device`, `a_side_interface`, `z_side_device`, `z_side_interface`, `capacity_gbps`
+
+**Optional columns:** `admin_state` (default: `PRODUCTION`), `turnup_jira_key`
 
 ## Admin States
 

@@ -1,14 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}LinkState{% endblock %}</title>
+  <!-- Apply saved theme before render to prevent flash -->
+  <script>
+    (function () {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/htmx.org@1.9.12"></script>
   <script src="https://unpkg.com/alpinejs@3.14.1/dist/cdn.min.js" defer></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: { mono: ['JetBrains Mono', 'Fira Code', 'monospace'] }
@@ -18,39 +29,60 @@
   </script>
   <style>
     [x-cloak] { display: none !important; }
-    .slide-over-enter { transform: translateX(100%); }
-    .slide-over-enter-to { transform: translateX(0); }
-    .health-bar { transition: width 0.6s ease; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-mono"
-      x-data="{ panelOpen: false, loadingPanel: false }"
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen font-mono transition-colors duration-200"
+      x-data="{
+        panelOpen: false,
+        darkMode: localStorage.getItem('theme') !== 'light',
+        toggleTheme() {
+          this.darkMode = !this.darkMode;
+          localStorage.setItem('theme', this.darkMode ? 'dark' : 'light');
+          document.documentElement.classList.toggle('dark', this.darkMode);
+        }
+      }"
       @open-panel.window="panelOpen = true"
       @close-panel.window="panelOpen = false">
 
   <!-- Navigation -->
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-sm sticky top-0 z-30">
+  <header class="border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 backdrop-blur-sm sticky top-0 z-30">
     <div class="max-w-screen-2xl mx-auto px-6 py-3 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-7 h-7 rounded bg-sky-500 flex items-center justify-center text-white font-bold text-sm">LS</div>
-        <span class="text-slate-100 font-semibold tracking-tight text-lg">LinkState</span>
-        <span class="text-slate-600 text-xs ml-2">Network Circuit Management</span>
+        <div class="w-7 h-7 rounded bg-sky-500 flex items-center justify-center text-white font-bold text-sm select-none">LS</div>
+        <span class="text-slate-900 dark:text-slate-100 font-semibold tracking-tight text-lg">LinkState</span>
+        <span class="text-slate-400 dark:text-slate-600 text-xs ml-2">Network Circuit Management</span>
       </div>
       <nav class="flex items-center gap-1">
         <a href="/"
            class="px-3 py-1.5 rounded text-sm transition-colors
-                  {% if request.url.path == '/' %}bg-slate-700 text-slate-100{% else %}text-slate-400 hover:text-slate-200 hover:bg-slate-800{% endif %}">
+                  {% if request.url.path == '/' %}bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-slate-100{% else %}text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800{% endif %}">
           Link View
         </a>
         <a href="/operations"
            class="px-3 py-1.5 rounded text-sm transition-colors
-                  {% if request.url.path == '/operations' %}bg-slate-700 text-slate-100{% else %}text-slate-400 hover:text-slate-200 hover:bg-slate-800{% endif %}">
+                  {% if request.url.path == '/operations' %}bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-slate-100{% else %}text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800{% endif %}">
           Maintenance
         </a>
         <a href="/docs" target="_blank"
-           class="px-3 py-1.5 rounded text-sm text-slate-500 hover:text-slate-300 hover:bg-slate-800 transition-colors ml-2">
+           class="px-3 py-1.5 rounded text-sm text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors ml-2">
           API Docs ↗
         </a>
+
+        <!-- Theme toggle -->
+        <button @click="toggleTheme()"
+                class="ml-3 p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:border-slate-300 dark:hover:border-slate-600 transition-colors"
+                :title="darkMode ? 'Switch to light mode' : 'Switch to dark mode'">
+          <!-- Moon (shown in dark mode) -->
+          <svg x-show="darkMode" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <!-- Sun (shown in light mode) -->
+          <svg x-show="!darkMode" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707M17.657 17.657l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -63,11 +95,11 @@
   <!-- Slide-Over Panel -->
   <div x-show="panelOpen" x-cloak class="fixed inset-0 z-40 flex">
     <!-- Backdrop -->
-    <div class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"
+    <div class="absolute inset-0 bg-slate-900/40 dark:bg-slate-950/70 backdrop-blur-sm"
          @click="$dispatch('close-panel'); panelOpen = false"></div>
 
     <!-- Panel -->
-    <div class="absolute right-0 top-0 h-full w-full max-w-xl bg-slate-900 border-l border-slate-700 shadow-2xl overflow-y-auto z-50"
+    <div class="absolute right-0 top-0 h-full w-full max-w-xl bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-700 shadow-2xl overflow-y-auto z-50"
          x-show="panelOpen"
          x-transition:enter="transition ease-out duration-300"
          x-transition:enter-start="transform translate-x-full"
@@ -76,10 +108,10 @@
          x-transition:leave-start="transform translate-x-0"
          x-transition:leave-end="transform translate-x-full">
 
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-700">
-        <span class="text-sm font-semibold text-slate-300">Circuit Detail</span>
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-700">
+        <span class="text-sm font-semibold text-slate-600 dark:text-slate-300">Circuit Detail</span>
         <button @click="$dispatch('close-panel'); panelOpen = false"
-                class="text-slate-500 hover:text-slate-200 transition-colors">
+                class="text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 transition-colors">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
           </svg>
@@ -87,7 +119,7 @@
       </div>
 
       <div id="detail-panel" class="px-6 py-4">
-        <div class="flex items-center gap-2 text-slate-500 text-sm" id="panel-loading">
+        <div class="flex items-center gap-2 text-slate-400 dark:text-slate-500 text-sm" id="panel-loading">
           <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>

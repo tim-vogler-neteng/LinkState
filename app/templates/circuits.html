@@ -6,15 +6,13 @@
 {# --- Page Header --- #}
 <div class="flex items-center justify-between mb-6">
   <div>
-    <h1 class="text-xl font-semibold text-slate-100">Link View</h1>
-    <p class="text-slate-500 text-sm mt-0.5">Global circuit inventory — {{ circuit_rows|length }} circuits</p>
+    <h1 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Link View</h1>
+    <p class="text-slate-500 dark:text-slate-500 text-sm mt-0.5">Global circuit inventory — {{ circuit_rows|length }} circuits</p>
   </div>
-  <div class="flex items-center gap-3">
-    <div class="flex items-center gap-4 text-xs text-slate-500 bg-slate-900 border border-slate-800 rounded-lg px-4 py-2">
-      <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>GREEN</span>
-      <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>YELLOW</span>
-      <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>RED</span>
-    </div>
+  <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-500 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2">
+    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>GREEN</span>
+    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span>YELLOW</span>
+    <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-500"></span>RED</span>
   </div>
 </div>
 
@@ -24,68 +22,68 @@
 {% set red_count = circuit_rows | selectattr("overall_health", "equalto", "RED") | list | length %}
 
 <div class="grid grid-cols-4 gap-4 mb-6">
-  <div class="bg-slate-900 border border-slate-800 rounded-lg px-5 py-4">
-    <div class="text-2xl font-bold text-slate-100">{{ circuit_rows|length }}</div>
+  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-5 py-4">
+    <div class="text-2xl font-bold text-slate-900 dark:text-slate-100">{{ circuit_rows|length }}</div>
     <div class="text-xs text-slate-500 mt-1">Total Circuits</div>
   </div>
-  <div class="bg-emerald-950/40 border border-emerald-900/60 rounded-lg px-5 py-4">
-    <div class="text-2xl font-bold text-emerald-400">{{ green_count }}</div>
-    <div class="text-xs text-emerald-600 mt-1">Nominal</div>
+  <div class="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-lg px-5 py-4">
+    <div class="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{{ green_count }}</div>
+    <div class="text-xs text-emerald-600 dark:text-emerald-600 mt-1">Nominal</div>
   </div>
-  <div class="bg-amber-950/40 border border-amber-900/60 rounded-lg px-5 py-4">
-    <div class="text-2xl font-bold text-amber-400">{{ yellow_count }}</div>
-    <div class="text-xs text-amber-600 mt-1">Degraded</div>
+  <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 rounded-lg px-5 py-4">
+    <div class="text-2xl font-bold text-amber-600 dark:text-amber-400">{{ yellow_count }}</div>
+    <div class="text-xs text-amber-600 dark:text-amber-600 mt-1">Degraded</div>
   </div>
-  <div class="bg-rose-950/40 border border-rose-900/60 rounded-lg px-5 py-4">
-    <div class="text-2xl font-bold text-rose-400">{{ red_count }}</div>
-    <div class="text-xs text-rose-600 mt-1">Down</div>
+  <div class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-lg px-5 py-4">
+    <div class="text-2xl font-bold text-rose-600 dark:text-rose-400">{{ red_count }}</div>
+    <div class="text-xs text-rose-600 dark:text-rose-600 mt-1">Down</div>
   </div>
 </div>
 
 {# --- Circuit Table --- #}
-<div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
   <table class="w-full text-sm">
     <thead>
-      <tr class="border-b border-slate-800">
-        <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider w-4"></th>
-        <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider">Circuit ID</th>
-        <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider">Provider</th>
-        <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider">A-Side</th>
-        <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider">Z-Side</th>
-        <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider">Capacity</th>
-        <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider">Admin State</th>
-        <th class="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wider">Health</th>
+      <tr class="border-b border-slate-200 dark:border-slate-800">
+        <th class="text-left px-4 py-3 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider w-4"></th>
+        <th class="text-left px-4 py-3 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Circuit ID</th>
+        <th class="text-left px-4 py-3 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Provider</th>
+        <th class="text-left px-4 py-3 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">A-Side</th>
+        <th class="text-left px-4 py-3 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Z-Side</th>
+        <th class="text-left px-4 py-3 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Capacity</th>
+        <th class="text-left px-4 py-3 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Admin State</th>
+        <th class="text-left px-4 py-3 text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Health</th>
       </tr>
     </thead>
-    <tbody class="divide-y divide-slate-800/50">
+    <tbody class="divide-y divide-slate-100 dark:divide-slate-800/50">
       {% for row in circuit_rows %}
       {% set c = row.circuit %}
       {% set health = row.overall_health %}
 
       {% if health == "GREEN" %}
-        {% set row_class = "hover:bg-emerald-950/20 cursor-pointer transition-colors" %}
+        {% set row_class = "hover:bg-emerald-50 dark:hover:bg-emerald-950/20 cursor-pointer transition-colors" %}
         {% set bar_class = "bg-emerald-500" %}
-        {% set badge_class = "bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/25" %}
         {% set dot_class = "bg-emerald-500" %}
         {% set dot_glow = "shadow-[0_0_6px_2px_rgba(16,185,129,0.4)]" %}
+        {% set badge_class = "bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-300 dark:ring-emerald-500/25" %}
       {% elif health == "YELLOW" %}
-        {% set row_class = "hover:bg-amber-950/20 cursor-pointer transition-colors" %}
+        {% set row_class = "hover:bg-amber-50 dark:hover:bg-amber-950/20 cursor-pointer transition-colors" %}
         {% set bar_class = "bg-amber-500" %}
-        {% set badge_class = "bg-amber-500/15 text-amber-400 ring-1 ring-amber-500/25" %}
         {% set dot_class = "bg-amber-500" %}
         {% set dot_glow = "shadow-[0_0_6px_2px_rgba(245,158,11,0.4)]" %}
+        {% set badge_class = "bg-amber-100 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 ring-1 ring-amber-300 dark:ring-amber-500/25" %}
       {% elif health == "RED" %}
-        {% set row_class = "hover:bg-rose-950/20 cursor-pointer transition-colors bg-rose-950/10" %}
+        {% set row_class = "bg-rose-50 dark:bg-rose-950/10 hover:bg-rose-100 dark:hover:bg-rose-950/20 cursor-pointer transition-colors" %}
         {% set bar_class = "bg-rose-500" %}
-        {% set badge_class = "bg-rose-500/15 text-rose-400 ring-1 ring-rose-500/25" %}
         {% set dot_class = "bg-rose-500 animate-pulse" %}
         {% set dot_glow = "shadow-[0_0_6px_2px_rgba(244,63,94,0.4)]" %}
+        {% set badge_class = "bg-rose-100 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 ring-1 ring-rose-300 dark:ring-rose-500/25" %}
       {% else %}
-        {% set row_class = "hover:bg-slate-800/50 cursor-pointer transition-colors" %}
-        {% set bar_class = "bg-slate-600" %}
-        {% set badge_class = "bg-slate-700 text-slate-400" %}
-        {% set dot_class = "bg-slate-500" %}
+        {% set row_class = "hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors" %}
+        {% set bar_class = "bg-slate-400 dark:bg-slate-600" %}
+        {% set dot_class = "bg-slate-400 dark:bg-slate-500" %}
         {% set dot_glow = "" %}
+        {% set badge_class = "bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400" %}
       {% endif %}
 
       <tr class="{{ row_class }}"
@@ -93,33 +91,32 @@
           hx-target="#detail-panel"
           hx-swap="innerHTML"
           hx-indicator="#panel-loading">
-        {# Left health bar #}
         <td class="px-0 py-0">
           <div class="w-1 h-12 {{ bar_class }} rounded-r-sm"></div>
         </td>
         <td class="px-4 py-3">
-          <span class="text-slate-100 font-medium">{{ c.id }}</span>
-          <div class="text-xs text-slate-500 mt-0.5 font-normal">{{ c.circuit_id }}</div>
+          <span class="text-slate-900 dark:text-slate-100 font-medium">{{ c.id }}</span>
+          <div class="text-xs text-slate-400 dark:text-slate-500 mt-0.5 font-normal">{{ c.circuit_id }}</div>
         </td>
-        <td class="px-4 py-3 text-slate-300">{{ c.provider }}</td>
+        <td class="px-4 py-3 text-slate-600 dark:text-slate-300">{{ c.provider }}</td>
         <td class="px-4 py-3">
-          <div class="text-slate-300">{{ c.a_side_device }}</div>
-          <div class="text-xs text-slate-500">{{ c.a_side_interface }}</div>
+          <div class="text-slate-700 dark:text-slate-300">{{ c.a_side_device }}</div>
+          <div class="text-xs text-slate-400 dark:text-slate-500">{{ c.a_side_interface }}</div>
         </td>
         <td class="px-4 py-3">
-          <div class="text-slate-300">{{ c.z_side_device }}</div>
-          <div class="text-xs text-slate-500">{{ c.z_side_interface }}</div>
+          <div class="text-slate-700 dark:text-slate-300">{{ c.z_side_device }}</div>
+          <div class="text-xs text-slate-400 dark:text-slate-500">{{ c.z_side_interface }}</div>
         </td>
-        <td class="px-4 py-3 text-slate-300">{{ c.capacity_gbps }}G</td>
+        <td class="px-4 py-3 text-slate-600 dark:text-slate-300">{{ c.capacity_gbps }}G</td>
         <td class="px-4 py-3">
           {% if c.admin_state == "PRODUCTION" %}
-            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">PRODUCTION</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-300 dark:ring-emerald-500/20">PRODUCTION</span>
           {% elif c.admin_state == "MAINTENANCE" %}
-            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 ring-1 ring-amber-500/20">MAINTENANCE</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 ring-1 ring-amber-300 dark:ring-amber-500/20">MAINTENANCE</span>
           {% elif c.admin_state == "DRAINED" %}
-            <span class="text-xs px-2 py-0.5 rounded-full bg-orange-500/10 text-orange-400 ring-1 ring-orange-500/20">DRAINED</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-500/10 text-orange-700 dark:text-orange-400 ring-1 ring-orange-300 dark:ring-orange-500/20">DRAINED</span>
           {% elif c.admin_state == "DISCONNECTED" %}
-            <span class="text-xs px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 ring-1 ring-rose-500/20">DISCONNECTED</span>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 ring-1 ring-rose-300 dark:ring-rose-500/20">DISCONNECTED</span>
           {% endif %}
         </td>
         <td class="px-4 py-3">
@@ -131,8 +128,8 @@
       </tr>
       {% else %}
       <tr>
-        <td colspan="8" class="px-4 py-12 text-center text-slate-600">
-          No circuits found. Run <code class="bg-slate-800 px-2 py-0.5 rounded">python scripts/seed_db.py</code> to add sample data.
+        <td colspan="8" class="px-4 py-12 text-center text-slate-400 dark:text-slate-600">
+          No circuits found. Run <code class="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">python scripts/seed_db.py</code> to add sample data.
         </td>
       </tr>
       {% endfor %}
