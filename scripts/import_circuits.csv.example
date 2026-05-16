@@ -1,0 +1,4 @@
+id,provider,circuit_id,a_side_device,a_side_interface,z_side_device,z_side_interface,capacity_gbps,admin_state,turnup_jira_key
+CRCT-100G-PDX-SEA-01,Lumen,LUMN-WAN-PDX-SEA-19847,cr1.pdx.example.net,et-0/0/1,cr2.sea.example.net,et-0/0/1,100,PRODUCTION,NETOPS-4321
+CRCT-100G-SEA-SFO-01,Arelion,AREL-IP-SEA-SFO-00342,cr2.sea.example.net,et-0/0/3,cr3.sfo.example.net,et-0/0/2,100,PRODUCTION,
+CRCT-100G-SFO-LAX-01,Zayo,ZAYO-WAN-SFO-LAX-77121,cr3.sfo.example.net,et-0/0/4,cr4.lax.example.net,et-0/0/0,100,MAINTENANCE,NETOPS-4802
